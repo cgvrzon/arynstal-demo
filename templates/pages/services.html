@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Arynstal SL - Servicios de construcción, reformas e instalaciones eléctricas." />
+    <title>Servicios - Arynstal SL</title>
+    <script type="module" crossorigin src="{% static 'assets/index-rSjAiZoK.js' %}"></script>
+    <link rel="stylesheet" crossorigin href="{% static 'assets/index-qCO-E0Af.css' %}">
+  </head>
+
+  <body class="flex flex-col min-h-screen bg-gris-claro">
+    {% include 'components/header.html' %}
+
+    <main class="flex-1">
+    <!-- Sección Principal -->
+    <section class="bg-white box-border py-8 sm:py-12 lg:py-16">
+      <h1 class="reveal text-2xl sm:text-3xl lg:text-4xl font-bold text-center text-azul-oscuro mb-6 sm:mb-8 lg:mb-10 px-4 sm:px-6" data-delay="0">
+        NUESTRAS ÁREAS DE SERVICIO
+      </h1>
+
+      <!-- Primera fila de servicios -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-7xl mx-auto mb-8 sm:mb-10 px-4 sm:px-6">
+        {% for service in services %}
+        {% if forloop.counter <= 3 %}
+        <article class="service-card glow-hover reveal bg-gris-claro rounded-xl p-4 sm:p-6 shadow-md text-center w-full min-h-[100px] sm:min-h-[120px] flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer relative" data-service="{{ service.order }}" data-delay="{% cycle '0' '100' '200' %}">
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-12 h-12 flex items-center justify-center text-azul-oscuro">
+              <svg class="w-8 h-8"><use href="#{{ service.icon }}"/></svg>
+            </div>
+            <span class="text-base sm:text-lg font-semibold text-gris-oscuro">{{ service.display_name }}</span>
+            <span class="absolute top-2 right-3 text-xs font-mono text-azul-oscuro/20 font-bold">{{ service.order|stringformat:"02d" }}</span>
+          </div>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </section>
+
+      <!-- PANEL EXPANDIBLE DESKTOP -->
+      <div id="expanded-panel" class="panel-slide-container hidden transition-all duration-700 ease-in-out w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] border-t-3 border-acento sm:block opacity-0">
+        <!-- El contenido se insertará aquí dinámicamente en DESKTOP -->
+      </div>
+
+      <!-- Segunda fila de servicios -->
+      <div id="bottom-curtain">
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 max-w-7xl mx-auto mb-8 sm:mb-10 mt-8 sm:mt-10 px-4 sm:px-6">
+          {% for service in services %}
+          {% if forloop.counter > 3 %}
+          <article class="service-card glow-hover reveal bg-gris-claro rounded-xl p-4 sm:p-6 shadow-md text-center w-full min-h-[100px] sm:min-h-[120px] flex items-center justify-center transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer relative" data-service="{{ service.order }}" data-delay="{% cycle '0' '100' '200' %}">
+            <div class="flex flex-col items-center gap-3">
+              <div class="w-12 h-12 flex items-center justify-center text-azul-oscuro">
+                <svg class="w-8 h-8"><use href="#{{ service.icon }}"/></svg>
+              </div>
+              <span class="text-base sm:text-lg font-semibold text-gris-oscuro">{{ service.display_name }}</span>
+              <span class="absolute top-2 right-3 text-xs font-mono text-azul-oscuro/20 font-bold">{{ service.order|stringformat:"02d" }}</span>
+            </div>
+          </article>
+          {% endif %}
+          {% endfor %}
+        </section>
+      </div>
+      {{ services_data|json_script:"services-data" }}
+    </section>
+    </main>
+
+    {% include 'components/footer.html' %}
+
+  </body>
+</html>

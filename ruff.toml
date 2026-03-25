@@ -1,0 +1,8 @@
+# Ruff — linter y formateador Python
+# https://docs.astral.sh/ruff/
+
+[lint.per-file-ignores]
+# Django split settings usa `from .base import *` por convención.
+# F403: `import *` usado — F405: nombre puede venir de star import.
+# Son falsos positivos inherentes al patrón, no errores reales.
+"arynstal/settings/*.py" = ["F403", "F405"]
