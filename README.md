@@ -7,7 +7,7 @@
 
 > **This is a sanitized demo repository.** The original production codebase is maintained in a private repository. This public version showcases the architecture, code quality, and development practices used in the real project, with all sensitive information replaced by placeholders.
 
-**Live:** [arynstal.es](https://arynstal.es)
+**Status:** Pre-launch. Production system deployed and operating; public release at `arynstal.es` pending final client deliverables (project gallery: photography and content).
 
 ---
 
